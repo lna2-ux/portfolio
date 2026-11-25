@@ -142,93 +142,114 @@ export default function App() {
                 padding: "2.25rem",
                 boxShadow: "0 4px 16px rgba(15, 23, 42, 0.05)",
                 marginBottom: "1.5rem",
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "2rem",
               }}
             >
-              <div
-                style={{
-                  display: "inline-block",
-                  backgroundColor: "#dbeafe",
-                  color: "#1e40af",
-                  fontSize: "0.8rem",
-                  fontWeight: 600,
-                  padding: "0.3rem 0.75rem",
-                  borderRadius: "999px",
-                  marginBottom: "0.9rem",
-                }}
-              >
-                {BASIC_INFO.institution} • {BASIC_INFO.location}
+              <div style={{ flex: "1 1 420px" }}>
+                <div
+                  style={{
+                    display: "inline-block",
+                    backgroundColor: "#dbeafe",
+                    color: "#1e40af",
+                    fontSize: "0.8rem",
+                    fontWeight: 600,
+                    padding: "0.3rem 0.75rem",
+                    borderRadius: "999px",
+                    marginBottom: "0.9rem",
+                  }}
+                >
+                  {BASIC_INFO.institution} • {BASIC_INFO.location}
+                </div>
+
+                <h1
+                  id="home-heading"
+                  style={{
+                    margin: "0 0 0.5rem",
+                    fontSize: "2.25rem",
+                    lineHeight: 1.15,
+                    letterSpacing: "-0.02em",
+                    color: "#0f172a",
+                  }}
+                >
+                  {BASIC_INFO.name}
+                </h1>
+
+                <p
+                  style={{
+                    margin: "0 0 1rem",
+                    fontSize: "1.1rem",
+                    fontWeight: 600,
+                    color: "#2563eb",
+                  }}
+                >
+                  {BASIC_INFO.role}
+                </p>
+
+                <p
+                  style={{
+                    margin: "0 0 1.5rem",
+                    fontSize: "1rem",
+                    lineHeight: 1.7,
+                    color: "#334155",
+                    maxWidth: "68ch",
+                  }}
+                >
+                  {BASIC_INFO.summary}
+                </p>
+
+                <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+                  <button
+                    type="button"
+                    onClick={() => setPage("work")}
+                    style={{
+                      padding: "0.65rem 1.15rem",
+                      borderRadius: "8px",
+                      border: "none",
+                      backgroundColor: "#2563eb",
+                      color: "#ffffff",
+                      fontSize: "0.95rem",
+                      fontWeight: 600,
+                      cursor: "pointer",
+                    }}
+                  >
+                    Explore Work
+                  </button>
+                  <a
+                    href={BASIC_INFO.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{
+                      padding: "0.65rem 1.15rem",
+                      borderRadius: "8px",
+                      border: "1px solid #cbd5e1",
+                      backgroundColor: "#f8fafc",
+                      color: "#0f172a",
+                      fontSize: "0.95rem",
+                      fontWeight: 600,
+                      textDecoration: "none",
+                    }}
+                  >
+                    GitHub Profile
+                  </a>
+                </div>
               </div>
 
-              <h1
-                id="home-heading"
-                style={{
-                  margin: "0 0 0.5rem",
-                  fontSize: "2.25rem",
-                  lineHeight: 1.15,
-                  letterSpacing: "-0.02em",
-                  color: "#0f172a",
-                }}
-              >
-                {BASIC_INFO.name}
-              </h1>
-
-              <p
-                style={{
-                  margin: "0 0 1rem",
-                  fontSize: "1.1rem",
-                  fontWeight: 600,
-                  color: "#2563eb",
-                }}
-              >
-                {BASIC_INFO.role}
-              </p>
-
-              <p
-                style={{
-                  margin: "0 0 1.5rem",
-                  fontSize: "1rem",
-                  lineHeight: 1.7,
-                  color: "#334155",
-                  maxWidth: "72ch",
-                }}
-              >
-                {BASIC_INFO.summary}
-              </p>
-
-              <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-                <button
-                  type="button"
-                  onClick={() => setPage("work")}
+              <div style={{ flex: "0 0 220px", textAlign: "center" }}>
+                <img
+                  src={BASIC_INFO.avatar}
+                  alt={BASIC_INFO.name}
                   style={{
-                    padding: "0.65rem 1.15rem",
-                    borderRadius: "8px",
-                    border: "none",
-                    backgroundColor: "#2563eb",
-                    color: "#ffffff",
-                    fontSize: "0.95rem",
-                    fontWeight: 600,
-                    cursor: "pointer",
+                    width: "210px",
+                    height: "210px",
+                    borderRadius: "20px",
+                    objectFit: "cover",
+                    boxShadow: "0 8px 20px rgba(15, 23, 42, 0.12)",
                   }}
-                >
-                  Explore Work
-                </button>
-                <a
-                  href={BASIC_INFO.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    padding: "0.65rem 1.15rem",
-                    borderRadius: "8px",
-                    border: "1px solid #cbd5e1",
-                    backgroundColor: "#f8fafc",
-                    color: "#0f172a",
-                    fontSize: "0.95rem",
-                    fontWeight: 600,
-                    textDecoration: "none",
-                  }}
-                >
-                  GitHub Profile
-                </a>
+                />
               </div>
             </div>
 
@@ -283,59 +304,75 @@ export default function App() {
                   key={project.id}
                   style={{
                     ...cardStyle,
+                    padding: 0,
+                    overflow: "hidden",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
                   }}
                 >
                   <div>
-                    <div
+                    <img
+                      src={project.image}
+                      alt={`${project.title} preview`}
                       style={{
-                        fontSize: "0.78rem",
-                        fontWeight: 700,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.04em",
-                        color: "#2563eb",
-                        marginBottom: "0.4rem",
+                        width: "100%",
+                        height: "190px",
+                        objectFit: "cover",
+                        display: "block",
+                        borderBottom: "1px solid #e2e8f0",
                       }}
-                    >
-                      {project.category}
+                    />
+
+                    <div style={{ padding: "1.35rem 1.5rem 0.5rem" }}>
+                      <div
+                        style={{
+                          fontSize: "0.78rem",
+                          fontWeight: 700,
+                          textTransform: "uppercase",
+                          letterSpacing: "0.04em",
+                          color: "#2563eb",
+                          marginBottom: "0.35rem",
+                        }}
+                      >
+                        {project.category}
+                      </div>
+                      <h2 style={{ margin: "0 0 0.55rem", fontSize: "1.3rem", color: "#0f172a" }}>
+                        {project.title}
+                      </h2>
+                      <p
+                        style={{
+                          margin: "0 0 0.9rem",
+                          color: "#334155",
+                          lineHeight: 1.6,
+                          fontSize: "0.95rem",
+                        }}
+                      >
+                        {project.description}
+                      </p>
+                      <ul
+                        style={{
+                          margin: "0 0 1rem",
+                          paddingLeft: "1.15rem",
+                          color: "#475569",
+                          fontSize: "0.9rem",
+                          lineHeight: 1.5,
+                        }}
+                      >
+                        {project.highlights.map((pt) => (
+                          <li key={pt}>{pt}</li>
+                        ))}
+                      </ul>
                     </div>
-                    <h2 style={{ margin: "0 0 0.6rem", fontSize: "1.3rem", color: "#0f172a" }}>
-                      {project.title}
-                    </h2>
-                    <p
-                      style={{
-                        margin: "0 0 1rem",
-                        color: "#334155",
-                        lineHeight: 1.6,
-                        fontSize: "0.95rem",
-                      }}
-                    >
-                      {project.description}
-                    </p>
-                    <ul
-                      style={{
-                        margin: "0 0 1.1rem",
-                        paddingLeft: "1.15rem",
-                        color: "#475569",
-                        fontSize: "0.9rem",
-                        lineHeight: 1.5,
-                      }}
-                    >
-                      {project.highlights.map((pt) => (
-                        <li key={pt}>{pt}</li>
-                      ))}
-                    </ul>
                   </div>
 
-                  <div>
+                  <div style={{ padding: "0 1.5rem 1.4rem" }}>
                     <div
                       style={{
                         display: "flex",
                         flexWrap: "wrap",
                         gap: "0.4rem",
-                        marginBottom: "1.1rem",
+                        marginBottom: "1rem",
                       }}
                     >
                       {project.techList.map((tech) => (
@@ -494,7 +531,7 @@ export default function App() {
                 </p>
               </div>
               <div style={cardStyle}>
-                <h2 style={{ margin: "0 0 0.5rem", fontSize: "1.1rem" }}>Build & Container Workflow</h2>
+                <h2 style={{ margin: "0 0 0.5rem", fontSize: "1.1rem" }}>Build &amp; Container Workflow</h2>
                 <p style={{ margin: 0, color: "#334155", lineHeight: 1.6 }}>
                   {DEVELOPER_SETUP_DATA.workflowNotes}
                 </p>

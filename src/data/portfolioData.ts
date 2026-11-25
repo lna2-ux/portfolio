@@ -2,6 +2,7 @@ export interface ProjectItem {
   id: string;
   title: string;
   category: string;
+  image: string;
   description: string;
   highlights: string[];
   link: string;
@@ -36,10 +37,10 @@ export const BASIC_INFO = {
   role: "Full Stack Web Development Student",
   institution: "Red River College Polytechnic",
   location: "Winnipeg, Manitoba, Canada",
-  headline: "Building reliable full-stack web apps, data dashboards, and containerized deployments.",
+  avatar: "/images/avatar.svg",
   summary:
     "Full Stack Web Development student at Red River College Polytechnic with hands-on experience building Ruby on Rails and React/TypeScript applications, Python analytics dashboards, SQL databases, automated testing/linting pipelines, and Dockerized production builds.",
-  githubUrl: "https://github.com/YOUR_ACTUAL_GITHUB_USERNAME",
+  githubUrl: "https://github.com/lovepreet-singh-dev",
   focusAreas: [
     "Full-Stack Web Applications",
     "REST APIs & Relational Databases",
@@ -53,52 +54,56 @@ export const WORK_ITEMS: ProjectItem[] = [
     id: "red-river-roasters",
     title: "Red River Roasters",
     category: "Ruby on Rails E-Commerce",
+    image: "/images/red-river-roasters.svg",
     description:
       "Specialty coffee e-commerce platform built with Ruby on Rails and Bulma, featuring category navigation, Devise authentication with address details, shopping cart workflows, and an ActiveAdmin management dashboard.",
     highlights: [
       "Devise user accounts with shipping address support",
       "Shopping cart & order flow with ActiveAdmin backend",
     ],
-    link: "https://github.com/YOUR_ACTUAL_GITHUB_USERNAME/red-river-roasters",
+    link: "https://github.com/lovepreet-singh-dev/red-river-roasters",
     techList: ["Ruby on Rails", "PostgreSQL", "Devise", "ActiveAdmin", "Bulma"],
   },
   {
     id: "ui-garden-showcase",
     title: "UI Garden Showcase",
     category: "React & TypeScript Design System",
+    image: "/images/ui-garden-showcase.svg",
     description:
       "Modular React and TypeScript UI component library styled with Styled Components, documented in Storybook, verified with Jest unit tests, and containerized with Docker.",
     highlights: [
       "Interactive component documentation in Storybook",
       "Jest unit test suite & containerized deployment",
     ],
-    link: "https://github.com/YOUR_ACTUAL_GITHUB_USERNAME/ui-garden-showcase",
+    link: "https://github.com/lovepreet-singh-dev/ui-garden-showcase",
     techList: ["React", "TypeScript", "Styled Components", "Storybook", "Jest", "Docker"],
   },
   {
     id: "winnipeg-libraries-dashboard",
     title: "Winnipeg Libraries Open Data Dashboard",
     category: "Python Data & Web App",
+    image: "/images/winnipeg-libraries.svg",
     description:
       "Interactive Flask and Dash application combining image format conversion via Pillow, human-readable numeric formatting, and dynamic Plotly and Dash AG Grid views of City of Winnipeg library open data.",
     highlights: [
       "Interactive Plotly visualizations & AG Grid tables",
       "Pillow image conversion & clean numeric formatting",
     ],
-    link: "https://github.com/YOUR_ACTUAL_GITHUB_USERNAME/winnipeg-libraries-dashboard",
+    link: "https://github.com/lovepreet-singh-dev/winnipeg-libraries-dashboard",
     techList: ["Python", "Flask", "Dash", "Plotly", "Pandas", "Pillow"],
   },
   {
     id: "prairiebuild-cms",
     title: "PrairieBuild CMS",
     category: "PHP & Relational SQL CMS",
+    image: "/images/prairiebuild-cms.svg",
     description:
       "Content management system built with PHP, JavaScript, and relational SQL databases featuring role-based access control and parameterized queries for data integrity.",
     highlights: [
       "Role-based access & parameterized SQL queries",
       "Structured CRUD workflows for site content",
     ],
-    link: "https://github.com/YOUR_ACTUAL_GITHUB_USERNAME/prairiebuild-cms",
+    link: "https://github.com/lovepreet-singh-dev/prairiebuild-cms",
     techList: ["PHP", "JavaScript", "MySQL / MariaDB", "HTML5", "CSS3"],
   },
 ];

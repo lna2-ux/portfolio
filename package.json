@@ -60,5 +60,6 @@
     "prop-types": "latest",
     "storybook": "^10.6.9",
     "webpack": "latest"
-  }
+  },
+  "homepage": "."
 }

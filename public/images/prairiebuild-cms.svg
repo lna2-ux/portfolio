@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="PrairieBuild CMS preview">
+  <defs>
+    <linearGradient id="cmsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#cmsGrad)"/>
+  <rect x="44" y="44" width="552" height="272" rx="16" fill="#ffffff"/>
+  <rect x="76" y="76" width="130" height="24" rx="6" fill="#e0e7ff"/>
+  <text x="141" y="92" text-anchor="middle" fill="#3730a3" font-family="system-ui, sans-serif" font-size="11" font-weight="700">PHP • SQL • JS</text>
+  <text x="76" y="136" fill="#0f172a" font-family="system-ui, sans-serif" font-size="28" font-weight="800">PrairieBuild CMS</text>
+  <text x="76" y="170" fill="#475569" font-family="system-ui, sans-serif" font-size="15">Role-Based Access, Parameterized SQL &amp; Content Workflows</text>
+  <rect x="76" y="204" width="236" height="76" rx="10" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="94" y="232" fill="#312e81" font-family="system-ui, sans-serif" font-size="12" font-weight="700">ROLE-BASED ACCESS</text>
+  <text x="94" y="255" fill="#334155" font-family="system-ui, sans-serif" font-size="12">Admin &amp; editor permissions</text>
+  <rect x="328" y="204" width="236" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="346" y="232" fill="#0f172a" font-family="system-ui, sans-serif" font-size="12" font-weight="700">PARAMETERIZED QUERIES</text>
+  <text x="346" y="255" fill="#334155" font-family="system-ui, sans-serif" font-size="12">Safe database CRUD operations</text>
+</svg>
