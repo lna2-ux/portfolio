@@ -11,6 +11,8 @@
     "@types/node": "^16.18.126",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "cheerio": "^1.2.0",
+    "lucide-react": "^1.80.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-scripts": "5.0.1",

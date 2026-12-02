@@ -2,10 +2,11 @@ export interface ProjectItem {
   id: string;
   title: string;
   category: string;
+  stackType: "Rails" | "React & TS" | "Python & Data" | "PHP & SQL";
   image: string;
-  description: string;
+  summary: string;
   highlights: string[];
-  link: string;
+  repoUrl: string;
   techList: string[];
 }
 
@@ -21,6 +22,7 @@ export interface ResourceItem {
   id: string;
   title: string;
   badge: string;
+  topic: "Frontend" | "Backend & Data" | "DevOps & CI";
   summary: string;
   link: string;
 }
@@ -34,18 +36,20 @@ export interface DeveloperSetupInfo {
 
 export const BASIC_INFO = {
   name: "Lovepreet Singh",
-  role: "Full Stack Web Development Student",
+  role: "Full Stack Web Developer & Diploma Candidate",
   institution: "Red River College Polytechnic",
+  program: "Full Stack Web Development Diploma (WEBD-3012)",
   location: "Winnipeg, Manitoba, Canada",
   avatar: "/images/avatar.svg",
+  headline:
+    "Building reliable full-stack applications, component systems, data dashboards, and containerized deployments.",
   summary:
-    "Full Stack Web Development student at Red River College Polytechnic with hands-on experience building Ruby on Rails and React/TypeScript applications, Python analytics dashboards, SQL databases, automated testing/linting pipelines, and Dockerized production builds.",
-  githubUrl: "https://github.com/lovepreet-singh-dev",
-  focusAreas: [
-    "Full-Stack Web Applications",
-    "REST APIs & Relational Databases",
-    "Component Libraries & UI Testing",
-    "Docker & CI/CD Workflows",
+    "Full Stack Web Development student at Red River College Polytechnic experienced with Ruby on Rails, React and TypeScript, Python data/web tools, and relational SQL databases. Focused on clean architecture, automated testing, CI pipelines, and reproducible Docker deployments.",
+  githubUrl: "https://github.com/lna2-ux",
+  highlights: [
+    { label: "Core Stack", value: "Rails • React/TS • Python • SQL" },
+    { label: "Quality & CI", value: "Jest • ESLint • Prettier • GitHub Actions" },
+    { label: "Delivery", value: "Docker Multi-Stage + Nginx" },
   ],
 };
 
@@ -53,67 +57,71 @@ export const WORK_ITEMS: ProjectItem[] = [
   {
     id: "red-river-roasters",
     title: "Red River Roasters",
-    category: "Ruby on Rails E-Commerce",
+    category: "Full-Stack E-Commerce",
+    stackType: "Rails",
     image: "/images/red-river-roasters.svg",
-    description:
-      "Specialty coffee e-commerce platform built with Ruby on Rails and Bulma, featuring category navigation, Devise authentication with address details, shopping cart workflows, and an ActiveAdmin management dashboard.",
+    summary:
+      "Specialty coffee storefront built with Ruby on Rails and Bulma featuring category navigation, shopping cart workflows, Devise authentication with address fields, and an ActiveAdmin dashboard.",
     highlights: [
-      "Devise user accounts with shipping address support",
-      "Shopping cart & order flow with ActiveAdmin backend",
+      "Devise user authentication with saved shipping address details",
+      "Shopping cart flow and ActiveAdmin catalog/order management",
     ],
-    link: "https://github.com/lovepreet-singh-dev/red-river-roasters",
+    repoUrl: "https://github.com/lna2-ux/Red-River-Roasters",
     techList: ["Ruby on Rails", "PostgreSQL", "Devise", "ActiveAdmin", "Bulma"],
   },
   {
     id: "ui-garden-showcase",
     title: "UI Garden Showcase",
-    category: "React & TypeScript Design System",
+    category: "Design System & UI Library",
+    stackType: "React & TS",
     image: "/images/ui-garden-showcase.svg",
-    description:
-      "Modular React and TypeScript UI component library styled with Styled Components, documented in Storybook, verified with Jest unit tests, and containerized with Docker.",
+    summary:
+      "Reusable React and TypeScript UI component library styled with Styled Components, documented with Storybook stories, verified by Jest unit tests, and containerized with Docker.",
     highlights: [
-      "Interactive component documentation in Storybook",
-      "Jest unit test suite & containerized deployment",
+      "Interactive component states documented in Storybook",
+      "Jest unit tests and multi-stage Docker container delivery",
     ],
-    link: "https://github.com/lovepreet-singh-dev/ui-garden-showcase",
+    repoUrl: "https://github.com/lna2-ux/singh-lovepreet-ui-garden",
     techList: ["React", "TypeScript", "Styled Components", "Storybook", "Jest", "Docker"],
   },
   {
     id: "winnipeg-libraries-dashboard",
-    title: "Winnipeg Libraries Open Data Dashboard",
-    category: "Python Data & Web App",
+    title: "Winnipeg Libraries Open Data App",
+    category: "Data Visualization & Web Tooling",
+    stackType: "Python & Data",
     image: "/images/winnipeg-libraries.svg",
-    description:
-      "Interactive Flask and Dash application combining image format conversion via Pillow, human-readable numeric formatting, and dynamic Plotly and Dash AG Grid views of City of Winnipeg library open data.",
+    summary:
+      "Flask and Dash application featuring interactive Plotly charts and Dash AG Grid tables for City of Winnipeg public library open data, paired with Pillow image format conversion and human-readable formatting.",
     highlights: [
-      "Interactive Plotly visualizations & AG Grid tables",
-      "Pillow image conversion & clean numeric formatting",
+      "Interactive Plotly & Dash AG Grid views over public open data",
+      "Pillow image format conversion and clean numeric formatting",
     ],
-    link: "https://github.com/lovepreet-singh-dev/winnipeg-libraries-dashboard",
+    repoUrl: "https://github.com/lna2-ux/Project",
     techList: ["Python", "Flask", "Dash", "Plotly", "Pandas", "Pillow"],
   },
   {
     id: "prairiebuild-cms",
     title: "PrairieBuild CMS",
-    category: "PHP & Relational SQL CMS",
+    category: "Content Management System",
+    stackType: "PHP & SQL",
     image: "/images/prairiebuild-cms.svg",
-    description:
-      "Content management system built with PHP, JavaScript, and relational SQL databases featuring role-based access control and parameterized queries for data integrity.",
+    summary:
+      "Web content management system built with PHP, JavaScript, and relational SQL databases implementing role-based access control and parameterized queries for safe data persistence.",
     highlights: [
-      "Role-based access & parameterized SQL queries",
-      "Structured CRUD workflows for site content",
+      "Role-based access permissions and structured content CRUD",
+      "Parameterized SQL queries to protect database integrity",
     ],
-    link: "https://github.com/lovepreet-singh-dev/prairiebuild-cms",
+    repoUrl: "https://github.com/lna2-ux",
     techList: ["PHP", "JavaScript", "MySQL / MariaDB", "HTML5", "CSS3"],
   },
 ];
 
 export const SKILLS_DATA: SkillGroup = {
   summary:
-    "Practical experience across modern frontend interfaces, server-side frameworks, relational databases, automated code quality tooling, and container deployments.",
+    "Practical experience shipping web applications, relational schemas, automated test/lint checks, and containerized production builds.",
   categories: [
     {
-      title: "Frontend & UI Engineering",
+      title: "Frontend & UI Systems",
       items: [
         "JavaScript (ES6+) & TypeScript",
         "React & Styled Components",
@@ -122,11 +130,11 @@ export const SKILLS_DATA: SkillGroup = {
       ],
     },
     {
-      title: "Backend & Data",
+      title: "Backend, APIs & Databases",
       items: [
         "Ruby on Rails & ActiveRecord",
         "Python (Flask, Dash, Pandas)",
-        "PHP & REST APIs",
+        "PHP & RESTful Endpoints",
         "PostgreSQL, MySQL / MariaDB & SQLite",
       ],
     },
@@ -134,7 +142,7 @@ export const SKILLS_DATA: SkillGroup = {
       title: "DevOps, Testing & Tooling",
       items: [
         "Docker & Multi-Stage Nginx Builds",
-        "Git & GitHub Actions CI",
+        "Git & GitHub Actions CI/CD",
         "Jest & React Testing Library",
         "ESLint, Prettier & Husky",
       ],
@@ -145,41 +153,53 @@ export const SKILLS_DATA: SkillGroup = {
 export const RESOURCES_DATA: ResourceItem[] = [
   {
     id: "react-docs",
-    title: "React Documentation",
+    title: "React Official Documentation",
     badge: "Frontend",
-    summary: "Official guide for React hooks, component composition, state management, and testing.",
+    topic: "Frontend",
+    summary: "Core patterns for components, hooks, state management, and UI testing in React.",
     link: "https://react.dev/",
   },
   {
     id: "storybook-docs",
-    title: "Storybook Docs",
-    badge: "UI System",
-    summary: "Documentation for building, testing, and documenting isolated UI components.",
+    title: "Storybook Documentation",
+    badge: "UI Library",
+    topic: "Frontend",
+    summary: "Guide for developing, isolating, and documenting reusable interface components.",
     link: "https://storybook.js.org/docs",
+  },
+  {
+    id: "rails-guides",
+    title: "Ruby on Rails Guides",
+    badge: "Backend",
+    topic: "Backend & Data",
+    summary: "Reference for MVC architecture, ActiveRecord models, migrations, and authentication.",
+    link: "https://guides.rubyonrails.org/",
   },
   {
     id: "docker-docs",
     title: "Docker Documentation",
     badge: "Containers",
-    summary: "Reference for multi-stage Dockerfiles, image optimization, and container networking.",
+    topic: "DevOps & CI",
+    summary: "Official documentation for Dockerfiles, image layers, port mapping, and containers.",
     link: "https://docs.docker.com/",
   },
   {
     id: "github-actions-docs",
-    title: "GitHub Actions",
+    title: "GitHub Actions CI/CD",
     badge: "Automation",
-    summary: "Workflow reference for running automated builds, linters, and test suites on pull requests.",
+    topic: "DevOps & CI",
+    summary: "Automated workflows for running linting, formatting checks, unit tests, and builds.",
     link: "https://docs.github.com/en/actions",
   },
 ];
 
 export const DEVELOPER_SETUP_DATA: DeveloperSetupInfo = {
   vscodeSetup:
-    "Visual Studio Code configured with ESLint, Prettier, Docker, and GitLens extensions with format-on-save enabled for consistent code style.",
+    "Visual Studio Code configured with ESLint, Prettier, Docker, and GitLens extensions, with format-on-save enabled for consistent formatting.",
   terminalSetup:
-    "Windows Terminal paired with WSL 2 (Debian) and Git Bash for running Node, Python, Ruby, Git, and Docker commands smoothly.",
+    "Windows Terminal integrated with WSL 2 (Debian) and Git Bash for running Node.js, Python, Ruby, Git, and Docker workflows.",
   preferredFont:
-    "JetBrains Mono / Cascadia Code with programming ligatures enabled for clear readability across TypeScript, JSX, SQL, and config files.",
+    "JetBrains Mono / Cascadia Code with programming ligatures enabled for clear legibility across TypeScript, JSX, SQL, and YAML.",
   workflowNotes:
-    "Local test and production build verification via npm before building multi-stage Docker images served through Nginx.",
+    "Run unit tests and production builds locally, verify CI checks, and serve static production builds inside a multi-stage Docker container via Nginx.",
 };
